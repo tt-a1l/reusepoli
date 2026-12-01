@@ -13,7 +13,7 @@ Platform pendataan dan pertukaran informasi barang bekas di lingkungan Politekni
 ### 1. Clone Repository
 ```bash
 cd C:\xampp\htdocs
-git clone https://github.com/tt-a1l/pbl-109.git
+git clone https://github.com/tt-a1l/reusepoli.git
 ```
 
 ### 2. Jalankan XAMPP
