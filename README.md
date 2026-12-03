@@ -11,6 +11,7 @@ Platform pendataan dan pertukaran informasi barang bekas di lingkungan Politekni
 ## Instalasi
 
 ### 1. Clone Repository
+keluar dari directory awal lalu masuk directory ini
 ```bash
 cd C:\xampp\htdocs
 git clone https://github.com/tt-a1l/reusepoli.git
