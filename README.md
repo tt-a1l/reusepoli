@@ -35,7 +35,7 @@ Sesuaikan konfigurasi koneksi database dengan MySQL lokal masing-masing.
 ### 6. Jalankan Project
 Buka browser:
 
-http://localhost/pbl-109/auth/login.php
+http://localhost/reusepoli/auth/login.php
 
 ## Update Project
 Untuk mengambil perubahan terbaru:
