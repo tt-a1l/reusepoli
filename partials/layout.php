@@ -40,6 +40,7 @@ function layout_open(string $judul, string $tipe = 'user', string $aktif = '', s
         $menu = [
             'beranda' => ['beranda.php', 'Beranda', 'home'],
             'barang'  => ['barang_saya.php', 'Barang Saya', 'box'],
+            'riwayat' => ['riwayat_checkout.php', 'Riwayat', 'clock'],
             'profil'  => ['profil.php', 'Profil', 'user'],
         ];
         $beranda = 'beranda.php';

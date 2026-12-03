@@ -32,3 +32,22 @@ CREATE TABLE `tbl_users` (
 );
 
 INSERT INTO `tbl_users` (`id_user`, `namalengkap`, `email`, `password`, `ulangipassword`, `nohp`, `foto`)
+
+
+CREATE TABLE IF NOT EXISTS `tbl_checkout` (
+  `id_checkout` int(11) NOT NULL AUTO_INCREMENT,
+  `id_user` int(11) NOT NULL,
+  `id_barang` int(11) DEFAULT NULL,
+  `namabarang` varchar(200) NOT NULL,
+  `pemilik` varchar(200) NOT NULL,
+  `waktucheckout` datetime NOT NULL,
+  PRIMARY KEY (`id_checkout`),
+  KEY `idx_user_waktu` (`id_user`, `waktucheckout`),
+  KEY `idx_barang` (`id_barang`),
+  CONSTRAINT `fk_checkout_user`
+    FOREIGN KEY (`id_user`) REFERENCES `tbl_users` (`id_user`)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_checkout_barang`
+    FOREIGN KEY (`id_barang`) REFERENCES `tbl_barang` (`id_barang`)
+    ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
