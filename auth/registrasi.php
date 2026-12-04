@@ -152,13 +152,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Buat password" required
-                            autocomplete="new-password">
+                        <input type="password" id="password" name="password" placeholder="Buat password" minlength="8"
+                            required autocomplete="new-password">
+                        <?php if (!empty($error)): ?>
+                            <small style="color: red;">
+                                <?= $error; ?>
+                            </small>
+                        <?php endif; ?>
                     </div>
                     <div class="form-group">
                         <label for="ulangipassword">Konfirmasi Password</label>
                         <input type="password" id="ulangipassword" name="ulangipassword"
-                            placeholder="Ketik ulang password" required autocomplete="new-password">
+                            placeholder="Ketik ulang password" minlength="8" required autocomplete="new-password">
                         <p id="pesanPassword" class="pw-msg" role="alert"></p>
                     </div>
 
