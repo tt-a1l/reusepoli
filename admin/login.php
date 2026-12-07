@@ -36,9 +36,6 @@ $alertMessage = '';
 if (isset($_GET['error']) && $_GET['error'] == '1') {
     $alertType = 'error';
     $alertMessage = 'Email atau password admin salah.';
-} elseif (isset($_GET['success']) && $_GET['success'] == '1') {
-    $alertType = 'success';
-    $alertMessage = 'Akun admin berhasil dibuat! Silakan masuk.';
 }
 
 require '../partials/auth_view.php';
