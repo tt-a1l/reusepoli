@@ -6,36 +6,18 @@
 ============================================================ */
 
 :root {
-    --g950: #14260F;
-    --g900: #1D3815;
-    --g800: #2A4B1E;
-    --g700: #386326;
-    --g600: #4A7E32;
-    --g100: #E3EDDA;
-    --g50: #F0F5EA;
-
-    --amber: #FFBF1F;
-    --amber-d: #E9A900;
-    --amber-50: #FFF5D6;
-
-    --bg: #F6F5ED;
-    --card: #FFFFFF;
-    --ink: #1B2616;
-    --muted: #62705A;
-    --line: #E2E4D7;
-    --red: #C4402F;
-    --red-50: #FDECE9;
-    --blue-50: #E8F1F8;
-    --blue: #2B6A94;
-
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 18px;
-    --r-xl: 24px;
-    --shadow-sm: 0 1px 3px rgba(20, 38, 15, .08);
-    --shadow-md: 0 6px 20px rgba(20, 38, 15, .08);
-    --shadow-lg: 0 16px 40px rgba(20, 38, 15, .16);
-    --ease: .18s ease;
+    --alabaster: #f8f7f4;
+    --porcelain: #fdfcf9;
+    --emerald-950: #022c22;
+    --emerald-900: #064e3b;
+    --emerald-800: #065f46;
+    --emerald-700: #047857;
+    --gold-light: #f6e6b4;
+    --gold-mid: #d4af37;
+    --gold-deep: #a87f24;
+    --ink: #0f2922;
+    --ink-muted: #526861;
+    --ease-spring: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *,
@@ -51,15 +33,18 @@ html {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background-color: var(--alabaster);
+    background-image:
+        radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.09), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(6, 78, 59, 0.08), transparent 48%);
+    overflow-x: hidden;
 }
 
 a {
