@@ -29,14 +29,15 @@ $loginCopy = $isAdmin
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="../style/style.css" />
     <link rel="stylesheet" href="../style/auth.css" />
 </head>
 
 <body>
     <div class="border-shell">
-        <main class="auth-card<?= $isRegister ? ' active' : '' ?>" id="authCard"
+        <main class="auth-card<?= $isAdmin ? ' auth-admin' : '' ?><?= $isRegister ? ' active' : '' ?>" id="authCard"
             <?php if ($alertMessage !== ''): ?>
                 data-toast-message="<?= $e($alertMessage) ?>"
                 data-toast-type="<?= $e($alertType) ?>"

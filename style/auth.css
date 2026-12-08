@@ -1,123 +1,103 @@
-:root {
-  --alabaster: #f8f7f4;
-  --porcelain: #fdfcf9;
-  --emerald-950: #022c22;
-  --emerald-900: #064e3b;
-  --emerald-800: #065f46;
-  --emerald-700: #047857;
-  --gold-light: #f6e6b4;
-  --gold-mid: #d4af37;
-  --gold-deep: #a87f24;
-  --ink: #0f2922;
-  --ink-muted: #526861;
-  --danger-ink: #8f2020;
-  --danger-bg: rgba(185, 28, 28, 0.08);
-  --danger-border: rgba(185, 28, 28, 0.28);
-  --success-ink: #064e3b;
-  --success-bg: rgba(4, 120, 87, 0.09);
-  --success-border: rgba(4, 120, 87, 0.28);
-  --ease-spring: cubic-bezier(0.77, 0, 0.175, 1);
-}
+/* ============================================================
+   ReUsePoli — Halaman Autentikasi
+   Dipakai oleh: admin/login.php, auth/login.php, auth/registrasi.php
+   (dirender lewat partials/auth_view.php)
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+   Token warna, radius, shadow, ease, reset, dan focus ring global
+   berasal dari style.css (Design System Beranda) — dimuat lebih dulu.
+   File ini hanya berisi layout & komponen khusus halaman auth.
+============================================================ */
 
 body {
   min-height: 100vh;
-  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--ink);
-  background-color: var(--alabaster);
+  background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.09), transparent 48%),
-    radial-gradient(circle at 82% 80%, rgba(6, 78, 59, 0.08), transparent 48%);
+    radial-gradient(circle at 12% 12%, rgba(255, 191, 31, .14), transparent 42%),
+    radial-gradient(circle at 88% 90%, rgba(74, 126, 50, .12), transparent 46%);
   overflow-x: hidden;
 }
 
 .border-shell {
-  position: relative;
   width: 100%;
   max-width: 840px;
-  padding: 1.5px;
-  border-radius: 22px;
-  background: linear-gradient(
-    135deg,
-    rgba(246, 230, 180, 0.85) 0%,
-    rgba(168, 127, 36, 0.55) 36%,
-    rgba(6, 78, 59, 0.28) 68%,
-    rgba(246, 230, 180, 0.78) 100%
-  );
-  box-shadow:
-    0 28px 64px -20px rgba(2, 44, 34, 0.28),
-    0 10px 28px -12px rgba(168, 127, 36, 0.16);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-card {
   position: relative;
   width: 100%;
   height: 620px;
-  background: var(--porcelain);
-  border-radius: 20.5px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: var(--card);
+  border-radius: calc(var(--r-xl) - 1px);
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Diagonal curtains: reversed transition-delay sequences cover-then-reveal */
+/* ---------- Panel diagonal (setara hero Beranda) ---------- */
 .curved-shape {
   position: absolute;
   right: -10px;
   top: -10px;
   width: 960px;
   height: 750px;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(246, 230, 180, 0.08), transparent 60%),
-    linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 56%, var(--emerald-800) 100%);
-  border-bottom: 1.5px solid var(--gold-light);
-  box-shadow: 0 4px 18px rgba(168, 127, 36, 0.32);
+  background-color: var(--g800);
+  background-image:
+    radial-gradient(circle at 78% 24%, rgba(255, 191, 31, .26), transparent 34%),
+    radial-gradient(circle at 20% 100%, rgba(255, 255, 255, .08), transparent 40%);
+  border-bottom: 3px solid var(--amber);
+  box-shadow: 0 4px 18px rgba(255, 191, 31, .22);
   transform-origin: bottom right;
   transform: rotate(10deg) skewY(40deg);
-  transition: transform 0.95s var(--ease-spring);
-  transition-delay: 0.52s;
+  clip-path: inset(0);
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1) .52s, clip-path 0s;
   z-index: 2;
   pointer-events: none;
 }
 
+/* Admin: panel sedikit lebih gelap sebagai pembeda */
+.auth-admin .curved-shape {
+  background-color: var(--g900);
+}
+
 .auth-card.active .curved-shape {
   transform: rotate(0deg) skewY(0deg);
-  transition-delay: 0.16s;
+  /* setelah sapuan selesai, potong sisi kanan agar tidak ada sudut hijau tersisa di pojok kanan bawah */
+  clip-path: inset(0 28% 0 0);
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1) .16s, clip-path 0s 1.2s;
 }
 
 .curved-shape2 {
   position: absolute;
-  left: 205px;
+  left: 190px;
   top: 100%;
-  width: 960px;
+  width: 1200px;
   height: 780px;
-  background: var(--porcelain);
-  border-top: 1.5px solid transparent;
+  background: var(--card);
+  border-top: 3px solid transparent;
   box-shadow: 0 -4px 18px transparent;
   transform-origin: bottom left;
   transform: rotate(0deg) skewY(0deg);
-  transition: transform 0.95s var(--ease-spring), border-color 0.35s ease, box-shadow 0.35s ease;
-  transition-delay: 0.14s;
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease;
+  transition-delay: .14s;
   z-index: 3;
   pointer-events: none;
 }
 
 .auth-card.active .curved-shape2 {
-  border-top-color: var(--gold-light);
-  box-shadow: 0 -4px 18px rgba(168, 127, 36, 0.28);
+  border-top-color: var(--amber);
+  box-shadow: 0 -4px 18px rgba(255, 191, 31, .22);
   transform: rotate(-11deg) skewY(-41deg);
-  transition-delay: 0.5s;
+  transition-delay: .5s;
 }
 
+/* ---------- Form box & animasi geser ---------- */
 .form-box {
   position: absolute;
   top: 0;
@@ -136,7 +116,7 @@ body {
 
 .form-box.register {
   right: 0;
-  padding: 24px 46px 24px 58px;
+  padding: 24px 44px 24px 92px;
   pointer-events: none;
 }
 
@@ -148,189 +128,211 @@ body {
   pointer-events: auto;
 }
 
-/* --D / --S offsets wait for the curtain sweep before entering */
+/* --D / --S: jeda menunggu panel diagonal menyapu */
 .form-box.login .anim {
   transform: translateX(0);
   opacity: 1;
   filter: blur(0);
-  transition: transform 0.58s var(--ease-spring), opacity 0.58s ease, filter 0.58s ease;
-  transition-delay: calc(0.055s * var(--S));
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .58s ease, filter .58s ease;
+  transition-delay: calc(.055s * var(--S));
 }
 
 .auth-card.active .form-box.login .anim {
   transform: translateX(-115%);
   opacity: 0;
   filter: blur(8px);
-  transition-delay: calc(0.045s * var(--D));
+  transition-delay: calc(.045s * var(--D));
 }
 
 .form-box.register .anim {
   transform: translateX(115%);
   opacity: 0;
   filter: blur(8px);
-  transition: transform 0.58s var(--ease-spring), opacity 0.58s ease, filter 0.58s ease;
-  transition-delay: calc(0.045s * var(--S));
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .58s ease, filter .58s ease;
+  transition-delay: calc(.045s * var(--S));
 }
 
 .auth-card.active .form-box.register .anim {
   transform: translateX(0);
   opacity: 1;
   filter: blur(0);
-  transition-delay: calc(0.055s * var(--D));
+  transition-delay: calc(.055s * var(--D));
 }
 
-.eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--emerald-700);
+/* ---------- Tipografi ---------- */
+.auth-card .eyebrow {
+  display: block;
   margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--g600);
+}
+
+.auth-card .eyebrow:empty {
+  display: none;
 }
 
 .form-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 31px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--emerald-950);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--g900);
   margin-bottom: 22px;
+}
+
+.form-box.login .form-title {
+  max-width: 260px; /* judul panjang turun baris sebelum menyentuh sisi diagonal */
 }
 
 .form-box.register .form-title {
   margin-bottom: 10px;
 }
 
+/* ---------- Alert (selaras .alert di Beranda) ---------- */
 .auth-alert {
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 12.5px;
+  padding: 10px 14px;
+  border: 1px solid;
+  border-radius: var(--r-md);
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
   margin-bottom: 8px;
 }
 
 .auth-alert-error {
-  color: var(--danger-ink);
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
+  color: #8E2A1D;
+  background: var(--red-50);
+  border-color: #F2C3BC;
 }
 
 .auth-alert-success {
-  color: var(--success-ink);
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
+  color: #17612F;
+  background: #E3F4E8;
+  border-color: #B8E0C4;
 }
 
+/* ---------- Input (selaras .form-group input di Beranda) ---------- */
 .input-box {
   position: relative;
   width: 100%;
-  height: 50px;
-  margin-top: 18px;
+  height: 52px;
+  margin-top: 16px;
 }
 
 .form-box.register .input-box {
-  height: 46px;
-  margin-top: 12px;
+  height: 48px;
+  margin-top: 11px;
 }
 
-.input-box input {
+.auth-card .input-box input {
   width: 100%;
   height: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  border-bottom: 1.5px solid rgba(6, 78, 59, 0.24);
-  padding: 14px 36px 4px 0;
-  font-family: inherit;
+  padding: 19px 44px 4px 14px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
   font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
-  transition: border-color 0.35s ease;
+  transition: var(--ease);
 }
 
 .form-box.register .input-box input {
-  font-size: 14px;
-  padding: 13px 36px 3px 0;
+  padding: 17px 44px 3px 14px;
 }
 
-/* Uses :not(:placeholder-shown) with placeholder=" " so invalid text keeps label floated */
-.input-box input:focus,
-.input-box input:not(:placeholder-shown) {
-  border-bottom-color: var(--emerald-700);
+.auth-card .input-box input:hover:not(:focus) {
+  border-color: #C9D3BD;
 }
 
+.auth-card .input-box input:focus {
+  outline: 0;
+  border-color: var(--g600);
+  box-shadow: 0 0 0 4px rgba(74, 126, 50, .15);
+}
+
+/* Autofill browser tidak menimpa warna input */
+.auth-card .input-box input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 40px var(--g50) inset;
+}
+
+.auth-card .input-box input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 40px var(--g50) inset, 0 0 0 4px rgba(74, 126, 50, .15);
+}
+
+/* placeholder=" " + :not(:placeholder-shown) menjaga label tetap naik saat terisi */
 .input-box label {
   position: absolute;
-  top: 54%;
-  left: 0;
+  top: 50%;
+  left: 15px;
   transform: translateY(-50%);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ink-muted);
+  line-height: 1.2;
+  color: var(--muted);
   pointer-events: none;
-  transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+  transition: top .2s ease, font-size .2s ease, color .2s ease;
 }
 
 .input-box input:focus ~ label,
 .input-box input:not(:placeholder-shown) ~ label {
-  top: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--emerald-700);
+  top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--g700);
+}
+
+.form-box.register .input-box input:focus ~ label,
+.form-box.register .input-box input:not(:placeholder-shown) ~ label {
+  top: 11px;
 }
 
 .input-icon {
   position: absolute;
-  right: 2px;
-  top: 56%;
+  right: 14px;
+  top: 50%;
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  color: var(--ink-muted);
-  transition: color 0.3s ease;
+  color: var(--muted);
+  transition: color .2s ease;
   pointer-events: none;
 }
 
-.input-box input:focus ~ .input-icon,
-.input-box input:not(:placeholder-shown) ~ .input-icon {
-  color: var(--emerald-700);
+.input-box input:focus ~ .input-icon {
+  color: var(--g700);
 }
 
 .toggle-pw {
   position: absolute;
-  right: 0;
-  top: 56%;
+  right: 8px;
+  top: 50%;
   transform: translateY(-50%);
-  background: none;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  padding: 4px;
-  color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.25s ease;
+  padding: 6px;
+  background: none;
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  transition: var(--ease);
 }
 
 .toggle-pw:hover {
-  color: var(--emerald-700);
-}
-
-.toggle-pw:focus-visible,
-.switch-btn:focus-visible,
-.btn-submit:focus-visible {
-  outline: 2px solid var(--gold-mid);
-  outline-offset: 2px;
+  color: var(--g700);
+  background: var(--g50);
 }
 
 .pw-msg {
   font-size: 12px;
   font-weight: 600;
-  color: var(--danger-ink);
+  color: var(--red);
   margin-top: 6px;
   min-height: 16px;
 }
@@ -339,57 +341,70 @@ body {
   display: none;
 }
 
+/* ---------- Tombol utama (setara .btn.btn-amber Beranda) ---------- */
 .btn-submit {
-  position: relative;
   width: 100%;
   height: 46px;
-  margin-top: 26px;
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 58%, var(--emerald-800) 100%);
-  color: var(--gold-light);
-  font-family: inherit;
+  margin-top: 24px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--g950);
   font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
-  overflow: hidden;
-  box-shadow: 0 10px 24px -10px rgba(2, 44, 34, 0.55);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .form-box.register .btn-submit {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
-.btn-submit::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 20%, rgba(246, 230, 180, 0.24) 50%, transparent 80%);
-  transform: translateX(-100%);
-  transition: transform 0.65s ease;
+/* .anim memakai daftar transition sendiri (dengan delay animasi geser),
+   jadi hover tombol didaftarkan ulang agar tidak ikut tertunda. */
+.form-box .btn-submit.anim {
+  transition:
+    transform .58s cubic-bezier(.22, 1, .36, 1),
+    opacity .58s ease,
+    filter .58s ease,
+    background-color var(--ease),
+    box-shadow var(--ease);
 }
 
-.btn-submit:hover {
-  transform: translateY(-1px);
-  border-color: var(--gold-light);
-  box-shadow: 0 14px 28px -10px rgba(2, 44, 34, 0.65), 0 0 16px rgba(212, 175, 55, 0.28);
+.form-box.login .btn-submit.anim {
+  transition-delay: calc(.055s * var(--S)), calc(.055s * var(--S)), calc(.055s * var(--S)), 0s, 0s;
 }
 
-.btn-submit:hover::before {
-  transform: translateX(100%);
+.auth-card.active .form-box.login .btn-submit.anim {
+  transition-delay: calc(.045s * var(--D)), calc(.045s * var(--D)), calc(.045s * var(--D)), 0s, 0s;
 }
 
-.btn-submit:active {
-  transform: translateY(0);
+.form-box.register .btn-submit.anim {
+  transition-delay: calc(.045s * var(--S)), calc(.045s * var(--S)), calc(.045s * var(--S)), 0s, 0s;
 }
 
+.auth-card.active .form-box.register .btn-submit.anim {
+  transition-delay: calc(.055s * var(--D)), calc(.055s * var(--D)), calc(.055s * var(--D)), 0s, 0s;
+}
+
+.auth-card .form-box .btn-submit:hover {
+  background: var(--amber-d);
+  box-shadow: 0 8px 18px -8px rgba(233, 169, 0, .65);
+}
+
+/* Fokus pada tombol kuning: ring hijau agar kontras */
+.btn-submit:focus-visible {
+  outline: 3px solid var(--g700);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* ---------- Link pindah halaman ---------- */
 .switch-row {
   margin-top: 18px;
   text-align: center;
   font-size: 13.5px;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .form-box.register .switch-row {
@@ -398,25 +413,21 @@ body {
 
 .switch-btn {
   display: inline-block;
-  background: none;
-  border: none;
   padding: 2px 4px;
   margin-left: 4px;
-  font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
-  text-decoration: none;
-  color: var(--emerald-700);
-  cursor: pointer;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  color: var(--g700);
+  border-bottom: 2px solid transparent;
+  transition: var(--ease);
 }
 
 .switch-btn:hover {
-  color: var(--gold-deep);
-  border-bottom-color: var(--gold-mid);
+  color: var(--g900);
+  border-bottom-color: var(--amber);
 }
 
+/* ---------- Panel informasi (di atas area hijau) ---------- */
 .info-content {
   position: absolute;
   top: 0;
@@ -443,75 +454,73 @@ body {
   padding: 0 88px 92px 42px;
 }
 
+/* Nama kelas "gold-*" dipertahankan agar HTML tidak berubah; warnanya kini kuning ReUsePoli (--amber) */
 .gold-badge {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(246, 230, 180, 0.38);
-  background: rgba(246, 230, 180, 0.08);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  border: 1px solid rgba(255, 191, 31, .45);
+  background: rgba(255, 191, 31, .12);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--amber);
   margin-bottom: 14px;
 }
 
 .gold-heading {
-  font-family: 'Playfair Display', Georgia, serif;
   font-size: 36px;
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  background: linear-gradient(135deg, #fbf0ce 0%, #e1bd5c 45%, #f7e6b2 72%, #b98e2c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: #fff;
   margin-bottom: 14px;
 }
 
 .gold-heading em {
-  font-style: italic;
-  font-weight: 600;
+  font-style: normal;
+  color: var(--amber);
 }
 
 .info-copy {
   font-size: 13.5px;
   line-height: 1.65;
-  color: rgba(248, 247, 244, 0.88);
-  max-width: 230px;
+  color: rgba(255, 255, 255, .82);
+  max-width: 215px;
 }
 
 .info-content.login .anim {
   transform: translateX(0);
   opacity: 1;
   filter: blur(0);
-  transition: transform 0.58s var(--ease-spring), opacity 0.58s ease, filter 0.58s ease;
-  transition-delay: calc(0.055s * var(--S));
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .58s ease, filter .58s ease;
+  transition-delay: calc(.055s * var(--S));
 }
 
 .auth-card.active .info-content.login .anim {
   transform: translateX(115%);
   opacity: 0;
   filter: blur(8px);
-  transition-delay: calc(0.045s * var(--D));
+  transition-delay: calc(.045s * var(--D));
 }
 
 .info-content.register .anim {
   transform: translateX(-115%);
   opacity: 0;
   filter: blur(8px);
-  transition: transform 0.58s var(--ease-spring), opacity 0.58s ease, filter 0.58s ease;
-  transition-delay: calc(0.045s * var(--S));
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .58s ease, filter .58s ease;
+  transition-delay: calc(.045s * var(--S));
 }
 
 .auth-card.active .info-content.register .anim {
   transform: translateX(0);
   opacity: 1;
   filter: blur(0);
-  transition-delay: calc(0.055s * var(--D));
+  transition-delay: calc(.055s * var(--D));
 }
 
+/* ---------- Toast ---------- */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -522,15 +531,15 @@ body {
   gap: 10px;
   padding: 12px 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900));
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  color: var(--alabaster);
+  background: var(--g800);
+  border: 1px solid rgba(255, 191, 31, .5);
+  color: #fff;
   font-size: 13.5px;
   font-weight: 500;
-  box-shadow: 0 16px 36px -12px rgba(2, 44, 34, 0.55);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
+  transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
   z-index: 30;
 }
 
@@ -543,16 +552,17 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold-light);
-  box-shadow: 0 0 10px var(--gold-mid);
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(255, 191, 31, .7);
   flex-shrink: 0;
 }
 
 .toast.toast-error .toast-dot {
-  background: #fca5a5;
-  box-shadow: 0 0 10px rgba(248, 113, 113, 0.85);
+  background: #F2A59A;
+  box-shadow: 0 0 10px rgba(242, 165, 154, .8);
 }
 
+/* ---------- Mobile ---------- */
 @media (max-width: 720px) {
   .auth-card {
     height: auto;
@@ -570,7 +580,7 @@ body {
     padding: 40px 28px 34px !important;
   }
 
-  /* Active panel becomes position: relative so card height adapts on mobile */
+  /* Panel aktif menjadi position: relative agar tinggi kartu menyesuaikan */
   .form-box.login {
     position: relative;
     height: auto;
@@ -602,7 +612,11 @@ body {
     left: 0;
     right: 0;
     height: 5px;
-    background: linear-gradient(90deg, var(--emerald-950), var(--emerald-800), var(--gold-mid));
+    background: linear-gradient(90deg, var(--g800), var(--g600) 60%, var(--amber));
+  }
+
+  .auth-admin .form-box.login::before {
+    background: linear-gradient(90deg, var(--g900), var(--g700) 60%, var(--amber));
   }
 }
 
@@ -612,9 +626,8 @@ body {
   .form-box .anim,
   .info-content .anim,
   .btn-submit,
-  .btn-submit::before,
   .toast {
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
     transition-delay: 0ms !important;
   }
 }
