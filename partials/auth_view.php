@@ -83,10 +83,16 @@ $loginCopy = $isAdmin
                         </button>
                     </div>
 
-                    <button type="submit" class="btn-submit anim" style="--D:4; --S:21;"><?= $e($loginSubmitLabel) ?></button>
+                    <?php if (!$isAdmin): ?>
+                        <div class="forgot-row anim" style="--D:4; --S:21;">
+                            <a href="lupa_password.php" class="forgot-link">Lupa Password?</a>
+                        </div>
+                    <?php endif; ?>
+
+                    <button type="submit" class="btn-submit anim" style="--D:<?= $isAdmin ? '4' : '5' ?>; --S:<?= $isAdmin ? '21' : '22' ?>;"><?= $e($loginSubmitLabel) ?></button>
 
                     <?php if (!$isAdmin): ?>
-                        <p class="switch-row anim" style="--D:5; --S:22;">
+                        <p class="switch-row anim" style="--D:6; --S:23;">
                             Belum punya akun?
                             <a href="registrasi.php" class="switch-btn" id="toRegister">Daftar Sekarang</a>
                         </p>

@@ -399,7 +399,33 @@ body {
   border-radius: 999px;
 }
 
-/* ---------- Link pindah halaman ---------- */
+/* ---------- Link pindah halaman & lupa password ---------- */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.forgot-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--g700);
+  border-bottom: 1.5px solid transparent;
+  transition: var(--ease);
+}
+
+.forgot-link:hover {
+  color: var(--g900);
+  border-bottom-color: var(--amber);
+}
+
+.auth-helper-copy {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: -10px 0 6px;
+}
+
 .switch-row {
   margin-top: 18px;
   text-align: center;

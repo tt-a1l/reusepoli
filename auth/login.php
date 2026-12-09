@@ -8,17 +8,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT email FROM tbl_users
-         WHERE email = ? AND password = ?"
+        "SELECT email, password FROM tbl_users
+         WHERE email = ? LIMIT 1"
     );
 
-    mysqli_stmt_bind_param($stmt, "ss", $email, $password);
+    mysqli_stmt_bind_param($stmt, "s", $email);
     mysqli_stmt_execute($stmt);
 
     $result = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($result);
 
-    if (mysqli_num_rows($result) > 0) {
-        $_SESSION['user'] = $email;
+    $passwordValid = false;
+    if ($user) {
+        $storedPassword = (string) ($user['password'] ?? '');
+        if (!empty(password_get_info($storedPassword)['algo'])) {
+            $passwordValid = password_verify($password, $storedPassword);
+        } else {
+            $passwordValid = hash_equals($storedPassword, $password);
+        }
+    }
+
+    if ($passwordValid) {
+        $_SESSION['user'] = $user['email'];
 
         // Login pengguna biasa
         header("Location: ../pages/beranda.php");
@@ -39,6 +50,9 @@ if (isset($_GET['error']) && $_GET['error'] == '1') {
 } elseif (isset($_GET['success']) && $_GET['success'] == '1') {
     $alertType = 'success';
     $alertMessage = 'Akun berhasil dibuat! Silakan masuk.';
+} elseif (isset($_GET['reset']) && $_GET['reset'] === 'success') {
+    $alertType = 'success';
+    $alertMessage = 'Password berhasil direset! Silakan masuk dengan password baru.';
 }
 
 require '../partials/auth_view.php';
