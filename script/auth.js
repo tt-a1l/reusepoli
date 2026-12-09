@@ -116,6 +116,46 @@ if (registerForm) {
   });
 }
 
+// Client-side password confirmation & validation for reset password form
+const resetPasswordForm = document.getElementById('form-reset-password');
+if (resetPasswordForm) {
+  const newPwInput = document.getElementById('passwordBaru');
+  const confirmNewPwInput = document.getElementById('konfirmasiPasswordBaru');
+  const resetPwMsg = document.getElementById('pesanResetPassword');
+
+  const clearResetError = () => {
+    if (resetPwMsg && newPwInput && confirmNewPwInput && newPwInput.value === confirmNewPwInput.value) {
+      resetPwMsg.textContent = '';
+    }
+  };
+
+  if (newPwInput) newPwInput.addEventListener('input', clearResetError);
+  if (confirmNewPwInput) confirmNewPwInput.addEventListener('input', clearResetError);
+
+  resetPasswordForm.addEventListener('submit', (event) => {
+    if (!newPwInput || !confirmNewPwInput) return;
+
+    if (newPwInput.value.length < 8) {
+      event.preventDefault();
+      if (resetPwMsg) {
+        resetPwMsg.textContent = 'Password baru minimal 8 karakter.';
+      }
+      showToast('Password baru minimal 8 karakter.', true);
+      newPwInput.focus();
+      return;
+    }
+
+    if (newPwInput.value !== confirmNewPwInput.value) {
+      event.preventDefault();
+      if (resetPwMsg) {
+        resetPwMsg.textContent = 'Konfirmasi password baru tidak cocok.';
+      }
+      showToast('Konfirmasi password baru tidak cocok.', true);
+      confirmNewPwInput.focus();
+    }
+  });
+}
+
 // Show server-side feedback toast on initial load if provided via data attributes
 if (card && card.dataset.toastMessage) {
   showToast(card.dataset.toastMessage, card.dataset.toastType === 'error');
