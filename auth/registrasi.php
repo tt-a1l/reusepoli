@@ -1,6 +1,5 @@
 <?php
 require '../config/koneksi.php';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $namalengkap = trim($_POST['namalengkap'] ?? '');
     $email = trim($_POST['email'] ?? '');

@@ -13,9 +13,9 @@ return [
     'smtp_host' => 'smtp.gmail.com',
     'smtp_port' => 587,
     'smtp_encryption' => 'tls', // 'tls' (port 587), 'ssl' (port 465), atau ''
-    'smtp_username' => '',      // Isi dengan email SMTP (misal: emailanda@gmail.com)
-    'smtp_password' => '',      // Isi dengan App Password SMTP
-    'from_email' => 'no-reply@reusepoli.local',
-    'from_name' => 'ReUsePoli Polibatam',
+    'smtp_username' => 'santosinurat52@gmail.com',      // Isi dengan email SMTP (misal: emailanda@gmail.com)
+    'smtp_password' => 'thzl kpym qtdn meaj',      // Isi dengan App Password SMTP
+    'from_email' => 'santosinurat52@gmail.com',
+    'from_name' => 'reusepoli',
     'log_file' => __DIR__ . '/../logs/reset_password_emails.log',
 ];
