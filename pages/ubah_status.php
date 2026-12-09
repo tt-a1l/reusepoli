@@ -9,6 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/../partials/notifikasi_helper.php';
 
 $halaman_valid = ['barang_saya.php', 'admin_barang.php', 'admin.php'];
 $kembali = $_POST['kembali'] ?? 'barang_saya.php';
@@ -51,5 +52,10 @@ if ($sebagai_admin && str_starts_with($kembali, 'admin')) {
 mysqli_stmt_execute($stmt);
 $ok = mysqli_stmt_errno($stmt) === 0;
 
+// beri tahu pihak terkait hanya jika status benar-benar berubah (menekan notifikasi ganda)
+if ($ok && mysqli_stmt_affected_rows($stmt) === 1) {
+    notif_status_berubah($koneksi, $id_barang, $status, $sebagai_admin && str_starts_with($kembali, 'admin'));
+}
+
 header("Location: $kembali?" . ($ok ? 'status=ok' : 'error=gagal'));
-exit;
+exit;   

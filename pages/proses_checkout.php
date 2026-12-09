@@ -9,9 +9,16 @@
 require '../config/koneksi.php';
 require_once __DIR__ . '/../auth/cek_login.php';
 require_once __DIR__ . '/../partials/checkout_helper.php';
+require_once __DIR__ . '/../partials/notifikasi_helper.php';
 
 function kembali_ke_detail(int $id_barang, string $hasil): void
 {
+    // pengajuan yang tidak berhasil diproses diberitahukan ke pengaju (transaksi sudah di-rollback)
+    global $koneksi, $id_user;
+    if (isset($id_user) && in_array($hasil, ['tidak_tersedia', 'kuota_habis', 'gagal'], true)) {
+        notif_checkout_gagal($koneksi, (int) $id_user, $id_barang, $hasil);
+    }
+
     header("Location: detail_barang.php?id=$id_barang&checkout=$hasil");
     exit;
 }
@@ -121,6 +128,7 @@ try {
         $waktu
     );
     mysqli_stmt_execute($stmt);
+    $id_checkout = (int) mysqli_insert_id($koneksi);
 
     // semua langkah berhasil, simpan permanen
     mysqli_commit($koneksi);
@@ -129,5 +137,16 @@ try {
     mysqli_rollback($koneksi);
     kembali_ke_detail($id_barang, 'gagal');
 }
+
+// notifikasi dibuat setelah commit; kegagalan notifikasi tidak memengaruhi checkout
+notif_checkout_berhasil(
+    $koneksi,
+    $id_checkout,
+    $id_user,
+    $user['namalengkap'],
+    $id_barang,
+    $barang['namabarang'],
+    $barang['pemilik']
+);
 
 kembali_ke_detail($id_barang, 'sukses');

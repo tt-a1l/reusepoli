@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS tbl_checkout (
     namabarang VARCHAR(200) NOT NULL,
     pemilik VARCHAR(200) NOT NULL,
     waktucheckout DATETIME NOT NULL,
+    dikonfirmasi_at DATETIME DEFAULT NULL,
     PRIMARY KEY (id_checkout),
     KEY idx_user_waktu (id_user, waktucheckout),
     KEY idx_barang (id_barang),
@@ -65,6 +66,26 @@ CREATE TABLE IF NOT EXISTS tbl_password_resets (
     UNIQUE KEY uq_token_hash (token_hash),
     KEY idx_user_expires (id_user, expires_at),
     CONSTRAINT fk_password_reset_user
+        FOREIGN KEY (id_user) REFERENCES tbl_users (id_user)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- TABEL NOTIFIKASI (flyout notification)
+CREATE TABLE IF NOT EXISTS tbl_notifikasi (
+    id_notifikasi INT(11) NOT NULL AUTO_INCREMENT,
+    id_user       INT(11) NOT NULL,
+    tipe          VARCHAR(30)  NOT NULL,
+    judul         VARCHAR(120) NOT NULL,
+    pesan         VARCHAR(300) NOT NULL,
+    tautan        VARCHAR(200) DEFAULT NULL,
+    dedupe_key    VARCHAR(120) NOT NULL,
+    dibaca_at     DATETIME DEFAULT NULL,
+    dibuat_at     DATETIME NOT NULL,
+    PRIMARY KEY (id_notifikasi),
+    UNIQUE KEY uq_notif_dedupe (dedupe_key),
+    KEY idx_notif_user (id_user, id_notifikasi),
+    KEY idx_notif_unread (id_user, dibaca_at),
+    CONSTRAINT fk_notif_user
         FOREIGN KEY (id_user) REFERENCES tbl_users (id_user)
         ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

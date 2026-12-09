@@ -49,6 +49,8 @@ function icon(string $nama, int $ukuran = 20, string $kelas = ''): string
         'dash'     => '<path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/>',
         'upload'   => '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
         'lock'     => '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+        'bell'     => '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+        'check-all' => '<path d="m2 12.5 4.5 4.5L15 8"/><path d="m11 15 2 2 9-10"/>',
     ];
 
     $isi = $path[$nama] ?? $path['box'];

@@ -25,6 +25,34 @@ while ($r = mysqli_fetch_assoc($query_barang)) {
 }
 $total = count($daftar);
 
+// pengajuan terakhir yang menunggu konfirmasi pengambilan (id_barang => nama pengaju)
+$menunggu = [];
+$id_tidak_tersedia = [];
+foreach ($daftar as $b) {
+    if ($b['statusbarang'] !== 'Tersedia') {
+        $id_tidak_tersedia[] = (int) $b['id_barang'];
+    }
+}
+if ($id_tidak_tersedia) {
+    try {
+        $daftar_id = implode(',', $id_tidak_tersedia);
+        $rs_menunggu = mysqli_query(
+            $koneksi,
+            "SELECT c.id_barang, u.namalengkap
+             FROM tbl_checkout c
+             JOIN tbl_users u ON u.id_user = c.id_user
+             WHERE c.id_checkout IN (SELECT MAX(id_checkout) FROM tbl_checkout GROUP BY id_barang)
+               AND c.dikonfirmasi_at IS NULL
+               AND c.id_barang IN ($daftar_id)"
+        );
+        while ($m = mysqli_fetch_assoc($rs_menunggu)) {
+            $menunggu[(int) $m['id_barang']] = $m['namalengkap'];
+        }
+    } catch (Throwable $e) {
+        // migrasi notifikasi belum dijalankan: halaman tetap tampil tanpa tombol konfirmasi
+    }
+}
+
 layout_open('Barang Saya', 'user', 'barang');
 ?>
 
@@ -38,6 +66,8 @@ layout_open('Barang Saya', 'user', 'barang');
 
 <?php if (($_GET['hapus'] ?? '') === 'sukses'): ?>
     <div class="alert alert-success"><?= icon('check', 18) ?>Barang berhasil dihapus.</div>
+<?php elseif (($_GET['ambil'] ?? '') === 'ok'): ?>
+    <div class="alert alert-success"><?= icon('check', 18) ?>Pengambilan barang dikonfirmasi. Pengaju sudah diberi tahu.</div>
 <?php elseif (($_GET['status'] ?? '') === 'ok'): ?>
     <div class="alert alert-success"><?= icon('check', 18) ?>Status ketersediaan berhasil diperbarui.</div>
 <?php elseif (isset($_GET['error'])): ?>
@@ -76,9 +106,21 @@ layout_open('Barang Saya', 'user', 'barang');
                         <span><?= icon(ikon_kategori($barang['kategori']), 14) ?>         <?= e($barang['kategori']) ?></span>
                         <span>· Kondisi <?= e($barang['kondisibarang']) ?></span>
                     </div>
+                    <?php if (isset($menunggu[(int) $barang['id_barang']])): ?>
+                        <div class="row-meta">
+                            <span><?= icon('clock', 14) ?> Diajukan oleh <?= e($menunggu[(int) $barang['id_barang']]) ?> · menunggu konfirmasi pengambilan</span>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="row-actions">
+                    <?php if (isset($menunggu[(int) $barang['id_barang']])): ?>
+                        <form action="konfirmasi_pengambilan.php" method="POST"
+                            data-confirm="Konfirmasi bahwa barang ini sudah diambil oleh <?= e($menunggu[(int) $barang['id_barang']]) ?>?">
+                            <input type="hidden" name="id_barang" value="<?= (int) $barang['id_barang'] ?>">
+                            <button type="submit" class="btn btn-sm btn-amber btn-block"><?= icon('check', 15) ?> Konfirmasi diambil</button>
+                        </form>
+                    <?php endif; ?>
                     <form action="ubah_status.php" method="POST">
                         <input type="hidden" name="id_barang" value="<?= (int) $barang['id_barang'] ?>">
                         <input type="hidden" name="status" value="<?= $tersedia ? 'Tidak Tersedia' : 'Tersedia' ?>">

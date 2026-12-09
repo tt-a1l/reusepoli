@@ -34,6 +34,23 @@ while ($r = mysqli_fetch_assoc($hasil)) {
 }
 
 $total = count($riwayat);
+
+// checkout yang sudah dikonfirmasi pemilik (query terpisah agar halaman tetap jalan sebelum migrasi)
+$dikonfirmasi = [];
+try {
+    $stmt = mysqli_prepare(
+        $koneksi,
+        "SELECT id_checkout FROM tbl_checkout WHERE id_user = ? AND dikonfirmasi_at IS NOT NULL"
+    );
+    mysqli_stmt_bind_param($stmt, 'i', $id_user);
+    mysqli_stmt_execute($stmt);
+    $rs = mysqli_stmt_get_result($stmt);
+    while ($k = mysqli_fetch_assoc($rs)) {
+        $dikonfirmasi[(int) $k['id_checkout']] = true;
+    }
+} catch (Throwable $e) {
+    // kolom dikonfirmasi_at belum ada
+}
 $terpakai = jumlah_checkout_bulan_ini($koneksi, $id_user);
 $sisa_kuota = sisa_kuota_checkout($koneksi, $id_user);
 
@@ -101,6 +118,9 @@ layout_open('Riwayat Checkout', 'user', 'riwayat');
                         <span>· <?= icon('calendar', 14) ?> <?= e(format_waktu_checkout($r['waktucheckout'])) ?></span>
                         <?php if (!$barang_ada): ?>
                             <span>· Barang sudah dihapus pemilik</span>
+                        <?php endif; ?>
+                        <?php if (isset($dikonfirmasi[(int) $r['id_checkout']])): ?>
+                            <span class="badge st-tersedia"><i class="dot"></i>Pengambilan dikonfirmasi</span>
                         <?php endif; ?>
                     </div>
                 </div>
