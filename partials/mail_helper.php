@@ -9,7 +9,7 @@ function ambil_konfigurasi_mail(): array
     if (!file_exists($configPath)) {
         return [
             'driver' => 'mail',
-            'from_email' => 'no-reply@reusepoli.local',
+            'from_email' => 'pbl.trpl109@gmail.com',
             'from_name' => 'ReUsePoli Polibatam',
         ];
     }

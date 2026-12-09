@@ -1,15 +1,4 @@
 <?php
-/**
- * Endpoint Flyout Notification (khusus pengguna yang sudah login).
- *
- *  GET  ?aksi=daftar        -> JSON {unread, html}  (isi flyout)
- *  GET  ?aksi=hitung        -> JSON {unread}        (angka badge)
- *  GET  ?aksi=buka&id=N     -> tandai dibaca lalu arahkan ke halaman terkait
- *  POST aksi=baca_semua     -> JSON {ok, unread}    (tandai semua dibaca)
- *
- * Setiap query dibatasi id_user akun yang sedang login, sehingga pengguna
- * tidak dapat membaca atau mengubah notifikasi milik akun lain.
- */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

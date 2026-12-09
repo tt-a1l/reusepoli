@@ -1,9 +1,4 @@
 <?php
-/**
- * ReUsePoli — Helper fitur Lupa & Reset Password.
- * Menangani pembuatan token unik, masa berlaku, penggunaan satu kali, dan hashing password.
- */
-
 const RESET_PASSWORD_EXPIRY_MINUTES = 60;
 const RESET_PASSWORD_MIN_LENGTH = 8;
 
@@ -41,86 +36,34 @@ function reset_cari_user_by_email(mysqli $koneksi, string $email): ?array
     return $user ?: null;
 }
 
+function reset_buat_token(mysqli $koneksi, int $idUser, int $expiryMinutes): ?array
+{
+    $rawToken = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $rawToken);
+    $expiresAt = reset_waktu_wib("+$expiryMinutes minutes");
 
-function reset_buat_token(
-    mysqli $koneksi,
-    int $idUser,
-    int $menitBerlaku = RESET_PASSWORD_EXPIRY_MINUTES
-): ?array {
-    try {
-        $rawToken = bin2hex(random_bytes(32));
-        $tokenHash = hash('sha256', $rawToken);
-        $createdAt = reset_waktu_wib();
-
-        // Masa berlaku mengikuti konfigurasi
-        $expiresAt = reset_waktu_wib("+{$menitBerlaku} minutes");
-
-        mysqli_begin_transaction($koneksi);
-
-        // Nonaktifkan token lama
-        $stmtInvalidate = mysqli_prepare(
-            $koneksi,
-            "UPDATE tbl_password_resets
-             SET used_at = ?
-             WHERE id_user = ? AND used_at IS NULL"
-        );
-
-        if (!$stmtInvalidate) {
-            throw new RuntimeException('Gagal menyiapkan query token lama.');
-        }
-
-        mysqli_stmt_bind_param($stmtInvalidate, 'si', $createdAt, $idUser);
-
-        if (!mysqli_stmt_execute($stmtInvalidate)) {
-            throw new RuntimeException('Gagal menonaktifkan token lama.');
-        }
-
-        mysqli_stmt_close($stmtInvalidate);
-
-        // Simpan token baru
-        $stmtInsert = mysqli_prepare(
-            $koneksi,
-            "INSERT INTO tbl_password_resets
-             (id_user, token_hash, expires_at, created_at)
-             VALUES (?, ?, ?, ?)"
-        );
-
-        if (!$stmtInsert) {
-            throw new RuntimeException('Gagal menyiapkan penyimpanan token.');
-        }
-
-        mysqli_stmt_bind_param(
-            $stmtInsert,
-            'isss',
-            $idUser,
-            $tokenHash,
-            $expiresAt,
-            $createdAt
-        );
-
-        if (!mysqli_stmt_execute($stmtInsert)) {
-            throw new RuntimeException('Gagal menyimpan token.');
-        }
-
-        $idReset = (int) mysqli_insert_id($koneksi);
-
-        mysqli_stmt_close($stmtInsert);
-
-        mysqli_commit($koneksi);
-
-        return [
-            'id_reset' => $idReset,
-            'token' => $rawToken,
-            'expires_at' => $expiresAt,
-        ];
-
-    } catch (Throwable $e) {
-        mysqli_rollback($koneksi);
-
-        error_log('[RESET PASSWORD] ' . $e->getMessage());
-
+    $stmt = mysqli_prepare(
+        $koneksi,
+        "INSERT INTO tbl_password_resets (id_user, token_hash, expires_at) VALUES (?, ?, ?)"
+    );
+    if (!$stmt) {
         return null;
     }
+
+    mysqli_stmt_bind_param($stmt, 'iss', $idUser, $tokenHash, $expiresAt);
+    if (!mysqli_stmt_execute($stmt)) {
+        mysqli_stmt_close($stmt);
+        return null;
+    }
+
+    $idReset = mysqli_insert_id($koneksi);
+    mysqli_stmt_close($stmt);
+
+    return [
+        'id_reset' => $idReset,
+        'token' => $rawToken,
+        'expires_at' => $expiresAt,
+    ];
 }
 
 

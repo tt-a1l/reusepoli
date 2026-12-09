@@ -1,17 +1,4 @@
 <?php
-/**
- * ReUsePoli — helper Flyout Notification System.
- *
- * Prinsip:
- *  - Setiap notifikasi milik satu akun (kolom id_user) dan hanya boleh dibaca akun itu.
- *  - Satu aktivitas = satu notifikasi per penerima (kolom dedupe_key bersifat UNIQUE,
- *    dipakai bersama INSERT IGNORE).
- *  - Semua fungsi "pembuat" notifikasi tidak pernah melempar error: jika tabel belum
- *    dimigrasi atau database bermasalah, alur utama (checkout, ubah status, dll.) tetap jalan.
- *
- * Tautan disimpan relatif terhadap folder /pages, contoh: "detail_barang.php?id=7".
- */
-
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/checkout_helper.php';
 
@@ -19,15 +6,6 @@ require_once __DIR__ . '/checkout_helper.php';
 const NOTIF_JENDELA_HARI = 30;
 /** Jumlah notifikasi yang ditampilkan di flyout */
 const NOTIF_BATAS_TAMPIL = 15;
-
-/* ------------------------------------------------------------------
- * Dasar: buat, hitung, ambil, tandai dibaca
- * ---------------------------------------------------------------- */
-
-/**
- * Simpan satu notifikasi. Mengembalikan true jika baris baru benar-benar dibuat
- * (false jika sudah ada — duplikat — atau gagal).
- */
 function notif_buat(mysqli $koneksi, int $id_user, string $tipe, string $judul, string $pesan, ?string $tautan, string $kunci): bool
 {
     if ($id_user <= 0) {

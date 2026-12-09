@@ -108,8 +108,7 @@ $loginCopy = $isAdmin
 
             <?php if (!$isAdmin): ?>
                 <section class="form-box register" aria-label="Daftar"<?= $isRegister ? '' : ' inert' ?>>
-                    <span class="eyebrow anim" style="--D:17; --S:0;">Keanggotaan Baru</span>
-                    <h1 class="form-title anim" style="--D:18; --S:1;">Daftar</h1>
+                    <h1 class="form-title anim" style="--D:18; --S:1;">Daftar Sebagai Civitas Polibatam</h1>
 
                     <?php if ($isRegister && $alertMessage !== ''): ?>
                         <div class="auth-alert <?= $alertType === 'success' ? 'auth-alert-success' : 'auth-alert-error' ?> anim"
