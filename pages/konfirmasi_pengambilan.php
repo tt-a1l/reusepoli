@@ -2,7 +2,7 @@
 /**
  * Pemilik mengonfirmasi bahwa barangnya sudah diambil oleh pengaju terakhir.
  * - Hanya pemilik barang (login) yang boleh mengonfirmasi.
- * - Hanya mengisi tbl_checkout.dikonfirmasi_at; status barang tidak diubah.
+ * - Hanya mengisi checkout.dikonfirmasi_at; status barang tidak diubah.
  * - UPDATE bersyarat (dikonfirmasi_at IS NULL) mencegah konfirmasi & notifikasi ganda.
  */
 require_once __DIR__ . '/../config/koneksi.php';
@@ -25,7 +25,7 @@ if ($id_barang <= 0 || $id_user <= 0 || $nama === '') {
 
 try {
     // barang harus milik pengguna yang sedang login
-    $stmt = mysqli_prepare($koneksi, "SELECT namabarang FROM tbl_barang WHERE id_barang = ? AND pemilik = ? LIMIT 1");
+    $stmt = mysqli_prepare($koneksi, "SELECT namabarang FROM barang WHERE id_barang = ? AND pemilik = ? LIMIT 1");
     mysqli_stmt_bind_param($stmt, 'is', $id_barang, $nama);
     mysqli_stmt_execute($stmt);
     $barang = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -38,7 +38,7 @@ try {
     // pengajuan terakhir untuk barang ini
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT id_checkout, id_user FROM tbl_checkout
+        "SELECT id_checkout, id_user FROM checkout
          WHERE id_barang = ? AND dikonfirmasi_at IS NULL
          ORDER BY id_checkout DESC LIMIT 1"
     );
@@ -54,7 +54,7 @@ try {
     $waktu = waktu_sekarang_wib();
     $stmt = mysqli_prepare(
         $koneksi,
-        "UPDATE tbl_checkout SET dikonfirmasi_at = ?
+        "UPDATE checkout SET dikonfirmasi_at = ?
          WHERE id_checkout = ? AND dikonfirmasi_at IS NULL"
     );
     mysqli_stmt_bind_param($stmt, 'si', $waktu, $co['id_checkout']);

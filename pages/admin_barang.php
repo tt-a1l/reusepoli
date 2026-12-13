@@ -12,7 +12,7 @@ if (!in_array($kategori, KATEGORI_BARANG, true))
 if (!in_array($status, ['Tersedia', 'Tidak Tersedia'], true))
     $status = '';
 
-$sql = "SELECT * FROM tbl_barang WHERE 1=1";
+$sql = "SELECT * FROM barang WHERE 1=1";
 $tipe = '';
 $param = [];
 if ($cari !== '') {

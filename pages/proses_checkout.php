@@ -49,7 +49,7 @@ try {
     // 1. kunci baris user (mencegah satu akun melewati kuota lewat permintaan bersamaan)
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT namalengkap FROM tbl_users WHERE id_user = ? FOR UPDATE"
+        "SELECT namalengkap FROM civitas WHERE id_civitas = ? FOR UPDATE"
     );
     mysqli_stmt_bind_param($stmt, 'i', $id_user);
     mysqli_stmt_execute($stmt);
@@ -65,7 +65,7 @@ try {
     $stmt = mysqli_prepare(
         $koneksi,
         "SELECT namabarang, pemilik, statusbarang
-         FROM tbl_barang
+         FROM barang
          WHERE id_barang = ? FOR UPDATE"
     );
     mysqli_stmt_bind_param($stmt, 'i', $id_barang);
@@ -99,7 +99,7 @@ try {
     // 6. ubah status barang (hanya berhasil jika statusnya masih 'Tersedia')
     $stmt = mysqli_prepare(
         $koneksi,
-        "UPDATE tbl_barang
+        "UPDATE barang
          SET statusbarang = 'Tidak Tersedia'
          WHERE id_barang = ? AND statusbarang = 'Tersedia'"
     );
@@ -115,7 +115,7 @@ try {
     $waktu = waktu_sekarang_wib();
     $stmt = mysqli_prepare(
         $koneksi,
-        "INSERT INTO tbl_checkout (id_user, id_barang, namabarang, pemilik, waktucheckout)
+        "INSERT INTO checkout (id_user, id_barang, namabarang, pemilik, waktucheckout)
          VALUES (?, ?, ?, ?, ?)"
     );
     mysqli_stmt_bind_param(

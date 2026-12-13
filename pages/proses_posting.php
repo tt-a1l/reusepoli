@@ -13,7 +13,7 @@ $email = $_SESSION['user'];
 
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT namalengkap FROM tbl_users WHERE email = ?"
+    "SELECT namalengkap FROM civitas WHERE email = ?"
 );
 mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
@@ -115,7 +115,7 @@ if (!move_uploaded_file($tmp, $tujuan)) {
 // simpan data barang dan nama file foto ke database
 $stmt = mysqli_prepare(
     $koneksi,
-    "INSERT INTO tbl_barang
+    "INSERT INTO barang
     (namabarang, kategori, kondisibarang, statusbarang,
      pemilik, deskripsi, foto)
     VALUES (?, ?, ?, ?, ?, ?, ?)"

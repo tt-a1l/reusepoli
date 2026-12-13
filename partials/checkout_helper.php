@@ -64,12 +64,12 @@ function id_user_login(mysqli $koneksi): int
         return 0;
     }
 
-    $stmt = mysqli_prepare($koneksi, "SELECT id_user FROM tbl_users WHERE email = ? LIMIT 1");
+    $stmt = mysqli_prepare($koneksi, "SELECT id_civitas FROM civitas WHERE email = ? LIMIT 1");
     mysqli_stmt_bind_param($stmt, 's', $email);
     mysqli_stmt_execute($stmt);
     $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-    return (int) ($row['id_user'] ?? 0);
+    return (int) ($row['id_civitas'] ?? 0);
 }
 
 /** Jumlah checkout milik user pada bulan kalender berjalan. */
@@ -80,7 +80,7 @@ function jumlah_checkout_bulan_ini(mysqli $koneksi, int $id_user): int
     $stmt = mysqli_prepare(
         $koneksi,
         "SELECT COUNT(*) AS total
-         FROM tbl_checkout
+         FROM checkout
          WHERE id_user = ? AND waktucheckout >= ? AND waktucheckout < ?"
     );
     mysqli_stmt_bind_param($stmt, 'iss', $id_user, $awal, $akhir);

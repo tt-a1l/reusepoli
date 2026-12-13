@@ -22,7 +22,7 @@ $email_aman = mysqli_real_escape_string($koneksi, $email);
 
 $query_user = mysqli_query(
     $koneksi,
-    "SELECT namalengkap FROM tbl_users WHERE email = '$email_aman' LIMIT 1"
+    "SELECT namalengkap FROM civitas WHERE email = '$email_aman' LIMIT 1"
 );
 
 $user = mysqli_fetch_assoc($query_user);
@@ -34,7 +34,7 @@ if (!$user) {
 
 $pemilik = mysqli_real_escape_string($koneksi, $user['namalengkap']);
 
-$sql = "DELETE FROM tbl_barang
+$sql = "DELETE FROM barang
         WHERE id_barang = $id_barang
         AND pemilik = '$pemilik'";
 

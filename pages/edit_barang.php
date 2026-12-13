@@ -8,7 +8,7 @@ $email = $_SESSION['user'];
 // ambil nama pemilik dari akun login
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT namalengkap FROM tbl_users WHERE email = ?"
+    "SELECT namalengkap FROM civitas WHERE email = ?"
 );
 mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // pastikan barang benar-benar milik akun login
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT foto FROM tbl_barang
+        "SELECT foto FROM barang
          WHERE id_barang = ? AND pemilik = ?"
     );
     mysqli_stmt_bind_param($stmt, "is", $id_barang, $pemilik);
@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     //simpan perubahan data barang
     $stmt = mysqli_prepare(
         $koneksi,
-        "UPDATE tbl_barang
+        "UPDATE barang
          SET namabarang = ?, kategori = ?, kondisibarang = ?,
              deskripsi = ?, foto = ?
          WHERE id_barang = ? AND pemilik = ?"
@@ -186,7 +186,7 @@ if (!$id_barang) {
 
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT * FROM tbl_barang
+    "SELECT * FROM barang
      WHERE id_barang = ? AND pemilik = ?"
 );
 mysqli_stmt_bind_param($stmt, "is", $id_barang, $pemilik);

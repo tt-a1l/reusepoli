@@ -5,13 +5,13 @@ require_once __DIR__ . '/../partials/layout.php';
 
 $email = $_SESSION['user'];
 
-$stmt_user = mysqli_prepare($koneksi, "SELECT namalengkap FROM tbl_users WHERE email = ? LIMIT 1");
+$stmt_user = mysqli_prepare($koneksi, "SELECT namalengkap FROM civitas WHERE email = ? LIMIT 1");
 mysqli_stmt_bind_param($stmt_user, 's', $email);
 mysqli_stmt_execute($stmt_user);
 $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_user));
 $pemilik = $user['namalengkap'] ?? '';
 
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM tbl_barang WHERE pemilik = ? ORDER BY id_barang DESC");
+$stmt = mysqli_prepare($koneksi, "SELECT * FROM barang WHERE pemilik = ? ORDER BY id_barang DESC");
 mysqli_stmt_bind_param($stmt, 's', $pemilik);
 mysqli_stmt_execute($stmt);
 $query_barang = mysqli_stmt_get_result($stmt);
@@ -39,9 +39,9 @@ if ($id_tidak_tersedia) {
         $rs_menunggu = mysqli_query(
             $koneksi,
             "SELECT c.id_barang, u.namalengkap
-             FROM tbl_checkout c
-             JOIN tbl_users u ON u.id_user = c.id_user
-             WHERE c.id_checkout IN (SELECT MAX(id_checkout) FROM tbl_checkout GROUP BY id_barang)
+             FROM checkout c
+             JOIN civitas u ON u.id_civitas = c.id_user
+             WHERE c.id_checkout IN (SELECT MAX(id_checkout) FROM checkout GROUP BY id_barang)
                AND c.dikonfirmasi_at IS NULL
                AND c.id_barang IN ($daftar_id)"
         );

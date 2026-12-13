@@ -6,9 +6,9 @@ require_once __DIR__ . '/../partials/layout.php';
 // ambil semua data pengguna
 $query = mysqli_query(
     $koneksi,
-    "SELECT id_user, namalengkap, email, nohp
-     FROM tbl_users
-     ORDER BY id_user DESC"
+    "SELECT id_civitas, namalengkap, email, nohp
+     FROM civitas
+     ORDER BY id_civitas DESC"
 );
 
 if (!$query) {

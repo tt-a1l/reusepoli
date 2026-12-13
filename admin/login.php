@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT email FROM tbl_admin
+        "SELECT email FROM admin
          WHERE email = ? AND password = ?"
     );
 

@@ -18,9 +18,9 @@ $stmt = mysqli_prepare(
     $koneksi,
     "SELECT c.id_checkout, c.id_barang, c.namabarang, c.pemilik, c.waktucheckout,
             b.foto, b.kategori, b.statusbarang,
-            (SELECT nohp FROM tbl_users WHERE namalengkap = c.pemilik LIMIT 1) AS nohp
-     FROM tbl_checkout c
-     LEFT JOIN tbl_barang b ON b.id_barang = c.id_barang
+            (SELECT nohp FROM civitas WHERE namalengkap = c.pemilik LIMIT 1) AS nohp
+     FROM checkout c
+     LEFT JOIN barang b ON b.id_barang = c.id_barang
      WHERE c.id_user = ?
      ORDER BY c.id_checkout DESC"
 );
@@ -40,7 +40,7 @@ $dikonfirmasi = [];
 try {
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT id_checkout FROM tbl_checkout WHERE id_user = ? AND dikonfirmasi_at IS NOT NULL"
+        "SELECT id_checkout FROM checkout WHERE id_user = ? AND dikonfirmasi_at IS NOT NULL"
     );
     mysqli_stmt_bind_param($stmt, 'i', $id_user);
     mysqli_stmt_execute($stmt);

@@ -13,7 +13,7 @@ if ($email === '') {
 // Ambil data pengguna yang sedang login
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT * FROM tbl_users WHERE email = ? LIMIT 1"
+    "SELECT * FROM civitas WHERE email = ? LIMIT 1"
 );
 
 mysqli_stmt_bind_param($stmt, "s", $email);

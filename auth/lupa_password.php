@@ -30,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $tokenData = reset_buat_token($koneksi, (int) $user['id_user'], RESET_PASSWORD_EXPIRY_MINUTES);
+    $tokenData = reset_buat_token($koneksi, (int) $user['id_civitas'], RESET_PASSWORD_EXPIRY_MINUTES);
     if (!$tokenData) {
         $_SESSION['forgot_flash'] = [
             'type' => 'error',
-            'message' => 'Gagal memproses permintaan reset password. Pastikan tabel tbl_password_resets sudah tersedia.',
+            'message' => 'Gagal memproses permintaan reset password. Pastikan tabel password_reset sudah tersedia.',
             'email' => $email,
         ];
         header('Location: lupa_password.php');

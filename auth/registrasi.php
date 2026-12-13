@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // cek email yang sudah ada
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT email FROM tbl_users WHERE email = ?"
+        "SELECT email FROM civitas WHERE email = ?"
     );
 
     mysqli_stmt_bind_param($stmt, "s", $email);
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Simpan data pengguna
     $stmt = mysqli_prepare(
         $koneksi,
-        "INSERT INTO tbl_users
+        "INSERT INTO civitas
         (namalengkap, email, password, ulangipassword, nohp)
         VALUES (?, ?, ?, ?, ?)"
     );

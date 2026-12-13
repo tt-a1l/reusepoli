@@ -7,7 +7,7 @@ $email = $_SESSION['user'];
 // ambil data pengguna yang sedang login
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT foto FROM tbl_users WHERE email = ? LIMIT 1"
+    "SELECT foto FROM civitas WHERE email = ? LIMIT 1"
 );
 mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
@@ -83,7 +83,7 @@ if (isset($_FILES['foto']) && $_FILES['foto']['error'] !== UPLOAD_ERR_NO_FILE) {
 // simpan nama, nomor HP, dan nama file foto
 $stmt_update = mysqli_prepare(
     $koneksi,
-    "UPDATE tbl_users
+    "UPDATE civitas
      SET namalengkap = ?, nohp = ?, foto = ?
      WHERE email = ?"
 );

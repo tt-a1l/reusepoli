@@ -19,7 +19,7 @@ if (!in_array($kondisi, KONDISI_BARANG, true))
     $kondisi = '';
 
 // ===== query katalog (default: hanya barang tersedia, seperti sebelumnya) =====
-$sql = "SELECT * FROM tbl_barang WHERE 1=1";
+$sql = "SELECT * FROM barang WHERE 1=1";
 $tipe = '';
 $param = [];
 
@@ -61,13 +61,13 @@ $jumlah = mysqli_num_rows($hasil);
 // ===== ringkasan untuk hero & kategori (read-only) =====
 $jumlah_per_kategori = [];
 $total_tersedia = 0;
-$q = mysqli_query($koneksi, "SELECT kategori, COUNT(*) AS n FROM tbl_barang WHERE statusbarang = 'Tersedia' GROUP BY kategori");
+$q = mysqli_query($koneksi, "SELECT kategori, COUNT(*) AS n FROM barang WHERE statusbarang = 'Tersedia' GROUP BY kategori");
 while ($q && ($r = mysqli_fetch_assoc($q))) {
     $jumlah_per_kategori[$r['kategori']] = (int) $r['n'];
     $total_tersedia += (int) $r['n'];
 }
-$total_semua = (int) (mysqli_fetch_row(mysqli_query($koneksi, "SELECT COUNT(*) FROM tbl_barang"))[0] ?? 0);
-$total_pemilik = (int) (mysqli_fetch_row(mysqli_query($koneksi, "SELECT COUNT(DISTINCT pemilik) FROM tbl_barang"))[0] ?? 0);
+$total_semua = (int) (mysqli_fetch_row(mysqli_query($koneksi, "SELECT COUNT(*) FROM barang"))[0] ?? 0);
+$total_pemilik = (int) (mysqli_fetch_row(mysqli_query($koneksi, "SELECT COUNT(DISTINCT pemilik) FROM barang"))[0] ?? 0);
 
 $namaLogin = nama_pengguna_login($koneksi);
 

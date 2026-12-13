@@ -9,19 +9,19 @@ function hitung(mysqli $k, string $sql): int
     return $r ? (int) (mysqli_fetch_row($r)[0] ?? 0) : 0;
 }
 
-$total = hitung($koneksi, "SELECT COUNT(*) FROM tbl_barang");
-$tersedia = hitung($koneksi, "SELECT COUNT(*) FROM tbl_barang WHERE statusbarang = 'Tersedia'");
-$pengguna = hitung($koneksi, "SELECT COUNT(*) FROM tbl_users");
+$total = hitung($koneksi, "SELECT COUNT(*) FROM barang");
+$tersedia = hitung($koneksi, "SELECT COUNT(*) FROM barang WHERE statusbarang = 'Tersedia'");
+$pengguna = hitung($koneksi, "SELECT COUNT(*) FROM civitas");
 $tidak = $total - $tersedia;
 
 $per_kategori = array_fill_keys(KATEGORI_BARANG, 0);
-$q = mysqli_query($koneksi, "SELECT kategori, COUNT(*) AS n FROM tbl_barang GROUP BY kategori");
+$q = mysqli_query($koneksi, "SELECT kategori, COUNT(*) AS n FROM barang GROUP BY kategori");
 while ($q && ($r = mysqli_fetch_assoc($q))) {
     $per_kategori[$r['kategori']] = (int) $r['n'];
 }
 $maks = max(1, max($per_kategori));
 
-$terbaru = mysqli_query($koneksi, "SELECT * FROM tbl_barang ORDER BY id_barang DESC LIMIT 5");
+$terbaru = mysqli_query($koneksi, "SELECT * FROM barang ORDER BY id_barang DESC LIMIT 5");
 
 layout_open('Dashboard Admin', 'admin', 'dashboard');
 ?>

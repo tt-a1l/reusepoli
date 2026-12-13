@@ -15,11 +15,11 @@ if ($id_barang <= 0) {
 // ambil detail barang dan kontak pemilik
 $query = mysqli_query(
     $koneksi,
-    "SELECT tbl_barang.*, tbl_users.nohp
-     FROM tbl_barang
-     LEFT JOIN tbl_users
-        ON tbl_barang.pemilik = tbl_users.namalengkap
-     WHERE tbl_barang.id_barang = $id_barang
+    "SELECT barang.*, civitas.nohp
+     FROM barang
+     LEFT JOIN civitas
+        ON barang.pemilik = civitas.namalengkap
+     WHERE barang.id_barang = $id_barang
      LIMIT 1"
 );
 
@@ -41,7 +41,7 @@ $sisa_kuota = sisa_kuota_checkout($koneksi, $id_user);
 // pengguna terakhir yang checkout barang ini
 $stmt_co = mysqli_prepare(
     $koneksi,
-    "SELECT id_user FROM tbl_checkout
+    "SELECT id_user FROM checkout
      WHERE id_barang = ? ORDER BY id_checkout DESC LIMIT 1"
 );
 mysqli_stmt_bind_param($stmt_co, 'i', $id_barang);
@@ -61,7 +61,7 @@ $pesan_checkout_error = [
 $serupa = [];
 $stmt = mysqli_prepare(
     $koneksi,
-    "SELECT * FROM tbl_barang
+    "SELECT * FROM barang
      WHERE kategori = ? AND id_barang <> ? AND statusbarang = 'Tersedia'
      ORDER BY id_barang DESC LIMIT 4"
 );

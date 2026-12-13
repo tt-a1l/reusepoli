@@ -119,7 +119,7 @@ function nama_pengguna_login(mysqli $koneksi): string
     if ($email === '') {
         return '';
     }
-    $stmt = mysqli_prepare($koneksi, "SELECT namalengkap FROM tbl_users WHERE email = ? LIMIT 1");
+    $stmt = mysqli_prepare($koneksi, "SELECT namalengkap FROM civitas WHERE email = ? LIMIT 1");
     mysqli_stmt_bind_param($stmt, 's', $email);
     mysqli_stmt_execute($stmt);
     $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));

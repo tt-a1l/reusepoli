@@ -21,7 +21,7 @@ function reset_cari_user_by_email(mysqli $koneksi, string $email): ?array
 {
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT id_user, namalengkap, email FROM tbl_users WHERE email = ? LIMIT 1"
+        "SELECT id_civitas, namalengkap, email FROM civitas WHERE email = ? LIMIT 1"
     );
     if (!$stmt) {
         return null;
@@ -44,13 +44,14 @@ function reset_buat_token(mysqli $koneksi, int $idUser, int $expiryMinutes): ?ar
 
     $stmt = mysqli_prepare(
         $koneksi,
-        "INSERT INTO tbl_password_resets (id_user, token_hash, expires_at) VALUES (?, ?, ?)"
+        "INSERT INTO password_reset (id_civitas, token_hash, berakhir_pada, dibuat_pada) VALUES (?, ?, ?, ?)"
     );
     if (!$stmt) {
         return null;
     }
 
-    mysqli_stmt_bind_param($stmt, 'iss', $idUser, $tokenHash, $expiresAt);
+    $dibuatPada = reset_waktu_wib();
+    mysqli_stmt_bind_param($stmt, 'isss', $idUser, $tokenHash, $expiresAt, $dibuatPada);
     if (!mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return null;
@@ -69,7 +70,7 @@ function reset_buat_token(mysqli $koneksi, int $idUser, int $expiryMinutes): ?ar
 
 function reset_hapus_token(mysqli $koneksi, int $idReset): void
 {
-    $stmt = mysqli_prepare($koneksi, "DELETE FROM tbl_password_resets WHERE id_reset = ?");
+    $stmt = mysqli_prepare($koneksi, "DELETE FROM password_reset WHERE id_reset = ?");
     if (!$stmt) {
         return;
     }
@@ -93,9 +94,9 @@ function reset_validasi_token(mysqli $koneksi, string $rawToken): array
     $tokenHash = hash('sha256', $rawToken);
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT r.id_reset, r.id_user, r.expires_at, r.used_at, u.email, u.namalengkap
-         FROM tbl_password_resets r
-         JOIN tbl_users u ON u.id_user = r.id_user
+        "SELECT r.id_reset, r.id_civitas, r.berakhir_pada, r.digunakan_pada, u.email, u.namalengkap
+         FROM password_reset r
+         JOIN civitas u ON u.id_civitas = r.id_civitas
          WHERE r.token_hash = ?
          LIMIT 1"
     );
@@ -104,7 +105,7 @@ function reset_validasi_token(mysqli $koneksi, string $rawToken): array
         return [
             'valid' => false,
             'reason' => 'error',
-            'message' => 'Gagal memvalidasi link reset password. Pastikan tabel tbl_password_resets sudah dibuat.',
+            'message' => 'Gagal memvalidasi link reset password. Pastikan tabel password_reset sudah dibuat.',
             'data' => null,
         ];
     }
@@ -123,7 +124,7 @@ function reset_validasi_token(mysqli $koneksi, string $rawToken): array
         ];
     }
 
-    if ($row['used_at'] !== null) {
+    if ($row['digunakan_pada'] !== null) {
         return [
             'valid' => false,
             'reason' => 'used',
@@ -133,7 +134,7 @@ function reset_validasi_token(mysqli $koneksi, string $rawToken): array
     }
 
     $sekarang = reset_waktu_wib();
-    if ($row['expires_at'] < $sekarang) {
+    if ($row['berakhir_pada'] < $sekarang) {
         return [
             'valid' => false,
             'reason' => 'expired',
@@ -166,8 +167,8 @@ function reset_simpan_password_baru(mysqli $koneksi, string $rawToken, string $p
     try {
         $stmtSelect = mysqli_prepare(
             $koneksi,
-            "SELECT id_reset, id_user, expires_at, used_at
-             FROM tbl_password_resets
+            "SELECT id_reset, id_civitas, berakhir_pada, digunakan_pada
+             FROM password_reset
              WHERE token_hash = ?
              LIMIT 1
              FOR UPDATE"
@@ -186,7 +187,7 @@ function reset_simpan_password_baru(mysqli $koneksi, string $rawToken, string $p
             return ['ok' => false, 'reason' => 'invalid', 'message' => 'Link reset password tidak valid.'];
         }
 
-        if ($row['used_at'] !== null) {
+        if ($row['digunakan_pada'] !== null) {
             mysqli_rollback($koneksi);
             return [
                 'ok' => false,
@@ -195,7 +196,7 @@ function reset_simpan_password_baru(mysqli $koneksi, string $rawToken, string $p
             ];
         }
 
-        if ($row['expires_at'] < $sekarang) {
+        if ($row['berakhir_pada'] < $sekarang) {
             mysqli_rollback($koneksi);
             return [
                 'ok' => false,
@@ -204,12 +205,12 @@ function reset_simpan_password_baru(mysqli $koneksi, string $rawToken, string $p
             ];
         }
 
-        $idUser = (int) $row['id_user'];
+        $idUser = (int) $row['id_civitas'];
         $idReset = (int) $row['id_reset'];
 
         $stmtUser = mysqli_prepare(
             $koneksi,
-            "UPDATE tbl_users SET password = ?, ulangipassword = ? WHERE id_user = ?"
+            "UPDATE civitas SET password = ?, ulangipassword = ? WHERE id_civitas = ?"
         );
         if (!$stmtUser) {
             throw new RuntimeException('Gagal menyiapkan pembaruan password pengguna.');
@@ -224,7 +225,7 @@ function reset_simpan_password_baru(mysqli $koneksi, string $rawToken, string $p
 
         $stmtUsed = mysqli_prepare(
             $koneksi,
-            "UPDATE tbl_password_resets SET used_at = ? WHERE id_reset = ?"
+            "UPDATE password_reset SET digunakan_pada = ? WHERE id_reset = ?"
         );
         if (!$stmtUsed) {
             throw new RuntimeException('Gagal menandai token telah digunakan.');

@@ -20,7 +20,7 @@ function notif_buat(mysqli $koneksi, int $id_user, string $tipe, string $judul, 
 
         $stmt = mysqli_prepare(
             $koneksi,
-            "INSERT IGNORE INTO tbl_notifikasi (id_user, tipe, judul, pesan, tautan, dedupe_key, dibuat_at)
+            "INSERT IGNORE INTO notifikasi (id_user, tipe, judul, pesan, tautan, dedupe_key, dibuat_at)
              VALUES (?, ?, ?, ?, ?, ?, ?)"
         );
         mysqli_stmt_bind_param($stmt, 'issssss', $id_user, $tipe, $judul, $pesan, $tautan, $kunci, $waktu);
@@ -41,7 +41,7 @@ function notif_jumlah_belum_dibaca(mysqli $koneksi, int $id_user): int
     try {
         $stmt = mysqli_prepare(
             $koneksi,
-            "SELECT COUNT(*) AS total FROM tbl_notifikasi WHERE id_user = ? AND dibaca_at IS NULL"
+            "SELECT COUNT(*) AS total FROM notifikasi WHERE id_user = ? AND dibaca_at IS NULL"
         );
         mysqli_stmt_bind_param($stmt, 'i', $id_user);
         mysqli_stmt_execute($stmt);
@@ -64,7 +64,7 @@ function notif_ambil(mysqli $koneksi, int $id_user, int $batas = NOTIF_BATAS_TAM
         $stmt = mysqli_prepare(
             $koneksi,
             "SELECT id_notifikasi, tipe, judul, pesan, tautan, dibaca_at, dibuat_at
-             FROM tbl_notifikasi
+             FROM notifikasi
              WHERE id_user = ?
              ORDER BY id_notifikasi DESC
              LIMIT ?"
@@ -90,7 +90,7 @@ function notif_buka(mysqli $koneksi, int $id_user, int $id_notifikasi): ?string
     try {
         $stmt = mysqli_prepare(
             $koneksi,
-            "SELECT tautan FROM tbl_notifikasi WHERE id_notifikasi = ? AND id_user = ? LIMIT 1"
+            "SELECT tautan FROM notifikasi WHERE id_notifikasi = ? AND id_user = ? LIMIT 1"
         );
         mysqli_stmt_bind_param($stmt, 'ii', $id_notifikasi, $id_user);
         mysqli_stmt_execute($stmt);
@@ -102,7 +102,7 @@ function notif_buka(mysqli $koneksi, int $id_user, int $id_notifikasi): ?string
         $waktu = waktu_sekarang_wib();
         $stmt = mysqli_prepare(
             $koneksi,
-            "UPDATE tbl_notifikasi SET dibaca_at = ?
+            "UPDATE notifikasi SET dibaca_at = ?
              WHERE id_notifikasi = ? AND id_user = ? AND dibaca_at IS NULL"
         );
         mysqli_stmt_bind_param($stmt, 'sii', $waktu, $id_notifikasi, $id_user);
@@ -120,7 +120,7 @@ function notif_tandai_semua_dibaca(mysqli $koneksi, int $id_user): bool
         $waktu = waktu_sekarang_wib();
         $stmt = mysqli_prepare(
             $koneksi,
-            "UPDATE tbl_notifikasi SET dibaca_at = ? WHERE id_user = ? AND dibaca_at IS NULL"
+            "UPDATE notifikasi SET dibaca_at = ? WHERE id_user = ? AND dibaca_at IS NULL"
         );
         mysqli_stmt_bind_param($stmt, 'si', $waktu, $id_user);
 
@@ -234,12 +234,12 @@ function notif_render_daftar(array $daftar): string
 function notif_id_pemilik(mysqli $koneksi, string $nama_pemilik): int
 {
     try {
-        $stmt = mysqli_prepare($koneksi, "SELECT id_user FROM tbl_users WHERE namalengkap = ? ORDER BY id_user LIMIT 1");
+        $stmt = mysqli_prepare($koneksi, "SELECT id_civitas FROM civitas WHERE namalengkap = ? ORDER BY id_civitas LIMIT 1");
         mysqli_stmt_bind_param($stmt, 's', $nama_pemilik);
         mysqli_stmt_execute($stmt);
         $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-        return (int) ($row['id_user'] ?? 0);
+        return (int) ($row['id_civitas'] ?? 0);
     } catch (Throwable $e) {
         return 0;
     }
@@ -327,7 +327,7 @@ function notif_checkout_gagal(mysqli $koneksi, int $id_pengaju, int $id_barang, 
             return;
         }
 
-        $stmt = mysqli_prepare($koneksi, "SELECT namabarang FROM tbl_barang WHERE id_barang = ? LIMIT 1");
+        $stmt = mysqli_prepare($koneksi, "SELECT namabarang FROM barang WHERE id_barang = ? LIMIT 1");
         mysqli_stmt_bind_param($stmt, 'i', $id_barang);
         mysqli_stmt_execute($stmt);
         $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -393,7 +393,7 @@ function notif_pengambilan_dikonfirmasi(
 function notif_status_berubah(mysqli $koneksi, int $id_barang, string $status_baru, bool $oleh_admin): void
 {
     try {
-        $stmt = mysqli_prepare($koneksi, "SELECT namabarang, pemilik FROM tbl_barang WHERE id_barang = ? LIMIT 1");
+        $stmt = mysqli_prepare($koneksi, "SELECT namabarang, pemilik FROM barang WHERE id_barang = ? LIMIT 1");
         mysqli_stmt_bind_param($stmt, 'i', $id_barang);
         mysqli_stmt_execute($stmt);
         $barang = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -423,7 +423,7 @@ function notif_status_berubah(mysqli $koneksi, int $id_barang, string $status_ba
         $stmt = mysqli_prepare(
             $koneksi,
             "SELECT id_user, dikonfirmasi_at, waktucheckout
-             FROM tbl_checkout
+             FROM checkout
              WHERE id_barang = ?
              ORDER BY id_checkout DESC LIMIT 1"
         );
@@ -469,7 +469,7 @@ function notif_sinkron_kuota_bulanan(mysqli $koneksi, int $id_user): void
 
         $stmt = mysqli_prepare(
             $koneksi,
-            "SELECT COUNT(*) AS total FROM tbl_checkout WHERE id_user = ? AND waktucheckout < ?"
+            "SELECT COUNT(*) AS total FROM checkout WHERE id_user = ? AND waktucheckout < ?"
         );
         mysqli_stmt_bind_param($stmt, 'is', $id_user, $awalBulan);
         mysqli_stmt_execute($stmt);

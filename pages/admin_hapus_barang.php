@@ -14,7 +14,7 @@ if ($id_barang <= 0) {
     exit;
 }
 
-$stmt = mysqli_prepare($koneksi, "DELETE FROM tbl_barang WHERE id_barang = ?");
+$stmt = mysqli_prepare($koneksi, "DELETE FROM barang WHERE id_barang = ?");
 mysqli_stmt_bind_param($stmt, 'i', $id_barang);
 mysqli_stmt_execute($stmt);
 

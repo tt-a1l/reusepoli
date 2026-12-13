@@ -33,13 +33,13 @@ if ($id_barang <= 0 || !in_array($status, ['Tersedia', 'Tidak Tersedia'], true))
 $sebagai_admin = isset($_SESSION['admin']);
 
 if ($sebagai_admin && str_starts_with($kembali, 'admin')) {
-    $stmt = mysqli_prepare($koneksi, "UPDATE tbl_barang SET statusbarang = ? WHERE id_barang = ?");
+    $stmt = mysqli_prepare($koneksi, "UPDATE barang SET statusbarang = ? WHERE id_barang = ?");
     mysqli_stmt_bind_param($stmt, 'si', $status, $id_barang);
 } elseif (isset($_SESSION['user'])) {
     $stmt = mysqli_prepare(
         $koneksi,
-        "UPDATE tbl_barang b
-         JOIN tbl_users u ON u.namalengkap = b.pemilik
+        "UPDATE barang b
+         JOIN civitas u ON u.namalengkap = b.pemilik
          SET b.statusbarang = ?
          WHERE b.id_barang = ? AND u.email = ?"
     );

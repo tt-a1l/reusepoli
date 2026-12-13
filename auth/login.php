@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT email, password FROM tbl_users
+        "SELECT email, password FROM civitas
          WHERE email = ? LIMIT 1"
     );
 

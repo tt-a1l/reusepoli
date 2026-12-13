@@ -1,0 +1,8 @@
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Log (berisi tautan reset password)
+logs/
+*.log
