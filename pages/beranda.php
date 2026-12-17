@@ -58,6 +58,7 @@ mysqli_stmt_execute($stmt);
 $hasil = mysqli_stmt_get_result($stmt);
 $jumlah = mysqli_num_rows($hasil);
 
+
 // ===== ringkasan untuk hero & kategori (read-only) =====
 $jumlah_per_kategori = [];
 $total_tersedia = 0;
@@ -222,8 +223,23 @@ layout_open('Beranda', 'user', 'beranda');
 
     <div class="item-grid">
         <?php if ($jumlah > 0): ?>
-            <?php while ($b = mysqli_fetch_assoc($hasil)): ?>
-                <?= kartu_barang($b, $namaLogin) ?>
+            <?php while ($b = mysqli_fetch_assoc($hasil)):
+                $f = url_foto($b['foto']);
+                $ada = $b['statusbarang'] === 'Tersedia'; ?>
+                <div class="item-card">
+                    <div class="item-thumb">
+                        <?php if ($f): ?><img src="<?= e($f) ?>" alt=""><?php else: ?><?= icon('image', 20) ?><?php endif; ?>
+                    </div>
+                    <div class="item-info">
+                        <h3><?= e($b['namabarang']) ?></h3>
+                        <p><?= e($b['deskripsi']) ?></p>
+                        <span class="badge <?= kelas_kondisi($b['kondisibarang']) ?>"><?= e($b['kondisibarang']) ?></span>
+                        <span class="badge <?= kelas_status($b['statusbarang']) ?>"><i class="dot"></i><?= e($b['statusbarang']) ?></span>
+                    </div>
+                    <div class="item-actions">
+                        <a href="detail_barang.php?id=<?= (int) $b['id_barang'] ?>" class="btn btn-outline btn-sm">Detail</a>
+                    </div>
+                </div>
             <?php endwhile; ?>
         <?php else: ?>
             <div class="empty">
